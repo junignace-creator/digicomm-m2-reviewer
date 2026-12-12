@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigiComm final cram sheet</title>
+<meta name="claude:search" content="Condensed final exam reviewer for ECE 701 Digital Communications, covering all four modules: detection and modulation, baseband transmission and equalization, source and channel coding, and OFDM and MIMO. It has a formula sheet, identification flashcards, worked sample problems and memorizable essay answers, filterable by module. Like a crib sheet, flashcard drill and exam cheat sheet in one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: last evening before the final; condensed, calm, same family as the module drills
+   IDEA: the module drills folded into one crib booklet, 25% per module
+   PICTURE: the module filter and flashcard grid are the working thing at the top of each part
+   COLOUR and TYPE: series teal plus one hue per module; IBM Plex, KaTeX for math
+   LAYOUT: title, sticky section links with module filter, formulas, cards, problems, essays */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f5,#0b1220);--sf:light-dark(#fff,#111b2c);--ink:light-dark(#16202a,#e4ebf2);
+--mut:light-dark(#5d6873,#8f9db1);--line:light-dark(#dbe0e0,#233350);--ac:light-dark(#146c5e,#3ddc97);
+--acs:light-dark(#e3efec,#12302a);--code:light-dark(#eef1ef,#0e1930);--aci:light-dark(#fff,#06201a);--warn:light-dark(#a3471f,#ff9a6b);
+--m1:light-dark(#2f5fd0,#7aa2ff);--m2:light-dark(#146c5e,#3ddc97);--m3:light-dark(#9a6a08,#f2b84b);--m4:light-dark(#b8395f,#ff7aa0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+html{scroll-padding-top:112px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--ac)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:26px 0 12px}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.05;margin:0 0 8px;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 6px;font-weight:600}
+h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 12px;max-width:72ch}
+.mods{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;align-items:center}
+.mods span{color:var(--mut)}
+.mods a{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+nav a{flex:none;font-weight:500;font-size:14px;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+nav a:hover,nav a:focus-visible{background:var(--acs)}
+.flt{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px;align-items:center}
+.flt span{font-size:13px;color:var(--mut);flex:none;margin-right:2px}
+.flt button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;font-size:14px}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{padding:30px 0 6px}
+.lead{color:var(--mut);margin:0 0 16px;max-width:72ch}
+.box{background:var(--sf);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px 16px}
+.topic-h{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+.topic-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.fcard{background:var(--sf);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:4px 16px;box-shadow:0 1px 2px rgba(22,32,42,.06),0 6px 20px rgba(22,32,42,.05)}
+.formula-item{border-bottom:1px solid var(--line);padding-block:12px}
+.formula-item:last-child{border-bottom:none}
+.formula-name{font-weight:600;font-size:15px;margin-bottom:4px}
+.math-block{background:var(--code);border-radius:10px;padding:14px;margin-block:8px;overflow-x:auto;text-align:center;font-family:"STIX Two Math","STIX Two Text","Cambria Math",serif;font-size:1.4rem;line-height:1.9;white-space:nowrap}
+.math-block .frac{display:inline-flex;flex-direction:column;vertical-align:middle;margin:0 .2em;text-align:center;line-height:1.25;font-size:.9em}
+.math-block .frac .num{border-bottom:1.6px solid currentColor;padding:0 .18em .08em}
+.math-block .frac .den{padding:.08em .18em 0}
+.math-block sup,.math-block sub{font-size:.68em}
+.math-block .rt{border-top:1.6px solid currentColor;padding:.05em .1em 0;margin-left:.02em}
+.math-block .fn{font-family:"IBM Plex Sans",sans-serif;font-size:.6em;vertical-align:.15em}
+.formula-note{font-size:14px;color:var(--mut)}
+.watch{color:var(--warn);font-weight:600}
+@media(max-width:600px){.math-block{font-size:1.15rem;text-align:left}}
+.nums{display:flex;flex-wrap:wrap;gap:6px 18px;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.nums b{color:var(--ac)}.nums span{white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+button{font:500 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ac);color:var(--aci);border-color:var(--ac)}
+button:focus-visible,.card:focus-visible,summary:focus-visible{outline:3px solid var(--m1);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{background:var(--sf);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.card .q{font-size:15px}
+.card .a{font-weight:600;color:var(--ac);display:none}
+.card .h{font-size:13px;color:var(--mut)}
+.card .tg{font-size:12px;font-weight:600;color:var(--c)}
+.card.open .a{display:block}.card.open .h{display:none}
+.card.got{background:var(--acs)}
+details{background:var(--sf);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:13px 16px;font-weight:500;list-style:none;display:flex;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--c);font-weight:600;flex:none;width:1em}
+details[open] summary::before{content:"\2212"}
+summary .s{flex:1}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;color:var(--c);border:1px solid var(--c);flex:none;align-self:center;white-space:nowrap}
+.sol{border-top:1px dashed var(--line);margin:0 16px 0 42px;padding:10px 0 14px;overflow-x:auto}
+.sol p{margin:6px 0}
+.ans{font-weight:600;color:var(--ac)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{font-weight:600}
+.num td{text-align:center;font-variant-numeric:tabular-nums}
+[data-m=m1]{--c:var(--m1)}[data-m=m2]{--c:var(--m2)}[data-m=m3]{--c:var(--m3)}[data-m=m4]{--c:var(--m4)}
+body[data-f=m1] [data-m]:not([data-m=m1]),body[data-f=m2] [data-m]:not([data-m=m2]),body[data-f=m3] [data-m]:not([data-m=m3]),body[data-f=m4] [data-m]:not([data-m=m4]){display:none}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.sol{margin-left:16px}}
+</style></head><body data-f="all">
+<div class="wrap"><header>
+<h1>DigiComm final reviewer: all modules, condensed</h1>
+<p class="sub">Each module is 25% of the final, which has identification plus problem-solving or essay parts. This page keeps the same parts as the module drills, cut down to what matters most: formulas, identification cards, sample problems and essay answers to memorize. Use the module buttons to study one module at a time.</p>
+<div class="mods"><span>Full reviewers:</span>
+<a href="https://claude.ai/artifact/1eU1iBRgcWCxMR9CcimA6s">M1</a>
+<a href="https://junignace-creator.github.io/digicomm-m2-reviewer/">M2</a>
+<a href="https://claude.ai/artifact/C2VM4A1ut2qzLFo9Vh4ZFW">M3</a>
+<a href="https://claude.ai/artifact/2VpCRbWUNeDsPLhCyupNCJ">M4</a></div>
+</header></div>
+<nav><div class="wrap">
+<div class="row"><a href="#formulas">Formula sheet</a><a href="#ident">Identification</a><a href="#problems">Sample problems</a><a href="#essays">Essay questions</a></div>
+<div class="flt" id="flt"><span>Show:</span>
+<button data-f="all" aria-pressed="true">All modules</button><button data-f="m1" aria-pressed="false">M1 Detection and modulation</button><button data-f="m2" aria-pressed="false">M2 Baseband and equalization</button><button data-f="m3" aria-pressed="false">M3 Source and channel coding</button><button data-f="m4" aria-pressed="false">M4 OFDM and MIMO</button></div>
+</div></nav>
+
+<div class="wrap">
+<!-- ===================== FORMULAS ===================== -->
+<section id="formulas">
+<h2>Formula sheet</h2>
+<p class="lead">Grouped by module and topic, in the same layout as the module drills. Anything marked <span class="watch">⚠ watch</span> is a common slip.</p>
+<div class="nums">
+<span><b>Q(1)</b> = 0.1587</span><span><b>Q(2)</b> = 0.02275</span><span><b>Q(3)</b> = 1.35×10⁻³</span><span><b>Q(4.265)</b> ≈ 10⁻⁵</span>
+<span><b>k</b> = 1.38×10⁻²³ J/K</span><span><b>dB → ratio</b>: 10^(dB/10)</span><span><b>H<sub>b</sub>(0.1)</b> = 0.469</span><span><b>H<sub>b</sub>(0.2)</b> = 0.722</span><span><b>log₂x</b> = ln x / ln 2</span>
+</div>
+<div id="formulaList"></div>
+</section>
+
+<!-- ===================== IDENTIFICATION ===================== -->
+<section id="ident">
+<h2>Identification</h2>
+<p class="lead">Read the clue, name the term, then tap to check. Double-tap a card you got right; it stays marked on this device.</p>
+<div class="bar"><button class="pri" id="shuf">Shuffle</button><button id="all">Show all answers</button><button id="reset">Clear marks</button><span class="note" id="cnt"></span></div>
+<div class="cards" id="cards"></div>
+</section>
+
+<!-- ===================== PROBLEMS ===================== -->
+<section id="problems">
+<h2>Sample problems</h2>
+<p class="lead">Solve on paper first, then open the solution. These are practice numbers built on the methods from each module.</p>
+
+<!-- M1 -->
+<details data-m="m1"><summary><span class="s">M1-1. A uniform quantizer covers −1 V to +1 V with R = 8 bits. Find L, Δ, the noise power σ<sub>q</sub>² and the SQNR for a full-scale sine.</span><span class="pill">M1 Quantization</span></summary>
+<div class="sol">\[L=2^8=256,\qquad \Delta=\frac{2m_{max}}{L}=\frac{2}{256}=7.81\ \text{mV}\]
+\[\sigma_q^2=\frac{\Delta^2}{12}=\frac{(7.81\times10^{-3})^2}{12}=5.09\times10^{-6}\ \text{V}^2\]
+\[\text{SQNR}=1.76+6.02(8)=49.9\ \text{dB}\]
+<p class="ans">256 levels, 7.81 mV, 5.09 µV², 49.9 dB</p></div></details>
+
+<details data-m="m1"><summary><span class="s">M1-2. A μ-law compressor has μ = 255. Find the output for a normalized input m = 0.5.</span><span class="pill">M1 Companding</span></summary>
+<div class="sol">\[\varphi(0.5)=\frac{\ln(1+255\times0.5)}{\ln(1+255)}=\frac{\ln 128.5}{\ln 256}=\frac{4.856}{5.545}\]
+<p class="ans">φ ≈ 0.876. A half-scale input uses 88% of the output range, so small signals are boosted.</p></div></details>
+
+<details data-m="m1"><summary><span class="s">M1-3. E<sub>b</sub>/N₀ = 6.53 dB. Find P<sub>e</sub> for BPSK and for BFSK.</span><span class="pill">M1 Error probability</span></summary>
+<div class="sol"><p>E<sub>b</sub>/N₀ = 10<sup>0.653</sup> = 4.5.</p>
+\[P_{e,\text{BPSK}}=Q\Big(\sqrt{2(4.5)}\Big)=Q(3)=1.35\times10^{-3}\]
+\[P_{e,\text{BFSK}}=Q\big(\sqrt{4.5}\big)=Q(2.12)\approx0.017\]
+<p class="ans">BPSK is about 13× better at the same E<sub>b</sub>, because antipodal signals are farther apart.</p></div></details>
+
+<details data-m="m1"><summary><span class="s">M1-4. Data at R<sub>b</sub> = 9600 bps is sent with 16-QAM. Find the symbol rate, the bandwidth (B = 2/T) and the spectral efficiency.</span><span class="pill">M1 M-ary</span></summary>
+<div class="sol">\[R_s=\frac{R_b}{\log_2 16}=\frac{9600}{4}=2400\ \text{baud},\qquad B=2R_s=4800\ \text{Hz}\]
+\[\eta=\frac{\log_2 M}{2}=\frac{4}{2}=2\ \text{bps/Hz}\]
+<p class="ans">2400 baud, 4800 Hz, 2 bps/Hz</p></div></details>
+
+<details data-m="m1"><summary><span class="s">M1-5. Delta modulation with Δ = 0.2 and m<sub>q</sub> starting at 0. Trace the samples m = 0.3, 0.5, 0.6, 0.4.</span><span class="pill">M1 DM</span></summary>
+<div class="sol"><table class="num"><tr><th>n</th><th>m[n]</th><th>e = m − m<sub>q</sub>[n−1]</th><th>e<sub>q</sub></th><th>m<sub>q</sub>[n]</th><th>bit</th></tr>
+<tr><td>1</td><td>0.3</td><td>0.3</td><td>+0.2</td><td>0.2</td><td>1</td></tr>
+<tr><td>2</td><td>0.5</td><td>0.3</td><td>+0.2</td><td>0.4</td><td>1</td></tr>
+<tr><td>3</td><td>0.6</td><td>0.2</td><td>+0.2</td><td>0.6</td><td>1</td></tr>
+<tr><td>4</td><td>0.4</td><td>−0.2</td><td>−0.2</td><td>0.4</td><td>0</td></tr></table>
+<p class="ans">Bits 1110. The run of 1s at the start is mild slope overload: m<sub>q</sub> lags the input.</p></div></details>
+
+<details data-m="m1"><summary><span class="s">M1-6. Gram-Schmidt: find an orthonormal basis for s₁ = [1, 1, 0] and s₂ = [1, 0, 1], and the coordinates of s₂.</span><span class="pill">M1 Signal space</span></summary>
+<div class="sol">\[\phi_1=\frac{s_1}{\|s_1\|}=\frac{1}{\sqrt2}[1,1,0],\qquad \langle s_2,\phi_1\rangle=\frac{1}{\sqrt2}\]
+\[\tilde s_2=s_2-\tfrac{1}{\sqrt2}\phi_1=[1,0,1]-[0.5,0.5,0]=[0.5,-0.5,1],\qquad \|\tilde s_2\|=\sqrt{1.5}=1.225\]
+\[\phi_2=\frac{\tilde s_2}{1.225}=[0.408,-0.408,0.816]\]
+<p class="ans">s₁ = (√2, 0) and s₂ = (0.707, 1.225) in the (φ₁, φ₂) basis</p></div></details>
+
+<!-- M2 -->
+<details data-m="m2"><summary><span class="s">M2-1. R<sub>b</sub> = 9600 bps with a raised-cosine pulse, α = 0.5. Find W, f₁ and B<sub>T</sub>.</span><span class="pill">M2 Raised cosine</span></summary>
+<div class="sol">\[W=\frac{R_b}{2}=4800\ \text{Hz},\quad f_1=W(1-\alpha)=2400\ \text{Hz},\quad B_T=W(1+\alpha)=7200\ \text{Hz}\]
+<p class="ans">W = 4.8 kHz, f₁ = 2.4 kHz, B<sub>T</sub> = 7.2 kHz (excess bandwidth αW = 2.4 kHz)</p></div></details>
+
+<details data-m="m2"><summary><span class="s">M2-2. A channel has B<sub>T</sub> = 3 kHz. What is the maximum bit rate with α = 0.25?</span><span class="pill">M2 Nyquist</span></summary>
+<div class="sol">\[R_b=\frac{2B_T}{1+\alpha}=\frac{2(3000)}{1.25}=4800\ \text{bps}\]
+<p class="ans">4800 bps. With α = 0 (brick wall) it would be 6000 bps.</p></div></details>
+
+<details data-m="m2"><summary><span class="s">M2-3. Find the thermal noise power in B = 1 MHz at 27 °C.</span><span class="pill">M2 Noise</span></summary>
+<div class="sol"><p>T = 27 + 273.15 = 300.15 K.</p>
+\[P=kTB=(1.38\times10^{-23})(300.15)(10^6)=4.14\times10^{-15}\ \text{W}\]
+\[P_{\text{dBm}}=10\log_{10}\frac{4.14\times10^{-15}}{10^{-3}}=-113.8\ \text{dBm}\]
+<p class="ans">4.14 fW, or −113.8 dBm</p></div></details>
+
+<details data-m="m2"><summary><span class="s">M2-4. A rectangular pulse of A = 1.5 V lasting T = 2 ms passes a matched filter, with N₀ = 10⁻³ W/Hz. Find E, SNR<sub>max</sub> and P<sub>e</sub> for polar signalling.</span><span class="pill">M2 Matched filter</span></summary>
+<div class="sol">\[E=A^2T=(1.5)^2(2\times10^{-3})=4.5\times10^{-3}\ \text{J}\]
+\[\text{SNR}_{max}=\frac{2E}{N_0}=\frac{9\times10^{-3}}{10^{-3}}=9,\qquad P_e=Q(\sqrt9)=Q(3)=1.35\times10^{-3}\]
+<p class="ans">E = 4.5 mJ, SNR = 9 (9.54 dB), P<sub>e</sub> = 1.35×10⁻³. The matched filter peaks at t = T.</p></div></details>
+
+<details data-m="m2"><summary><span class="s">M2-5. A pulse has p(0) = 1, p(T<sub>b</sub>) = 0.2 and p(−T<sub>b</sub>) = 0.1, with symbols ±1. Find the worst-case ISI, the eye opening and y for previous = +1, current = +1, next = −1.</span><span class="pill">M2 ISI</span></summary>
+<div class="sol">\[|\text{ISI}|_{max}=|0.2|+|0.1|=0.3,\qquad \text{eye half-opening}=1-0.3=0.7\]
+<p>p(T<sub>b</sub>) multiplies the previous symbol and p(−T<sub>b</sub>) the next one:</p>
+\[y=a_ip(0)+a_{i-1}p(T_b)+a_{i+1}p(-T_b)=1+0.2-0.1=1.1\]
+<p class="ans">ISI ≤ 0.3, eye opening 0.7, y = 1.1</p></div></details>
+
+<details data-m="m2"><summary><span class="s">M2-6. Design a 3-tap zero-forcing equalizer for f₋₁ = 0.1, f₀ = 1, f₁ = 0.2.</span><span class="pill">M2 Equalizer</span></summary>
+<div class="sol"><p>Force q₋₁ = 0, q₀ = 1, q₁ = 0 with q<sub>n</sub> = Σ<sub>j</sub>c<sub>j</sub>f<sub>n−j</sub>:</p>
+\[\begin{bmatrix}1&0.1&0\\0.2&1&0.1\\0&0.2&1\end{bmatrix}\begin{bmatrix}c_{-1}\\c_0\\c_1\end{bmatrix}=\begin{bmatrix}0\\1\\0\end{bmatrix}\]
+<p>Rows 1 and 3 give c₋₁ = −0.1c₀ and c₁ = −0.2c₀. Row 2 gives 0.96c₀ = 1.</p>
+<p class="ans">c₀ = 1.042, c₋₁ = −0.104, c₁ = −0.208. Residual ISI: q₋₂ = −0.010, q₂ = −0.042.</p></div></details>
+
+<!-- M3 -->
+<details data-m="m3"><summary><span class="s">M3-1. A source has p = 0.4, 0.2, 0.2, 0.1, 0.1. Find H, build a Huffman code, and find L̄ and η.</span><span class="pill">M3 Huffman</span></summary>
+<div class="sol">\[H=0.4\log_2\tfrac1{0.4}+2(0.2)\log_2\tfrac1{0.2}+2(0.1)\log_2\tfrac1{0.1}=0.529+0.929+0.664=2.122\ \text{bits}\]
+<p>Merges: 0.1 + 0.1 = 0.2 → 0.2 + 0.2 = 0.4 → 0.4 + 0.2 = 0.6 → 0.6 + 0.4 = 1.0. One valid code:</p>
+<table class="num"><tr><th>s</th><th>p</th><th>code</th><th>l</th></tr>
+<tr><td>s₁</td><td>0.4</td><td>00</td><td>2</td></tr><tr><td>s₂</td><td>0.2</td><td>01</td><td>2</td></tr><tr><td>s₃</td><td>0.2</td><td>10</td><td>2</td></tr><tr><td>s₄</td><td>0.1</td><td>110</td><td>3</td></tr><tr><td>s₅</td><td>0.1</td><td>111</td><td>3</td></tr></table>
+\[\bar L=0.8+0.4+0.4+0.3+0.3=2.2,\qquad \eta=\frac{2.122}{2.2}=96.5\%\]
+<p class="ans">H = 2.122 bits, L̄ = 2.2 bits, η = 96.5%, Kraft sum = 1. Other tie choices give different codes but the same L̄.</p></div></details>
+
+<details data-m="m3"><summary><span class="s">M3-2. The source above emits 1000 symbols/s into a BSC with p = 0.1 used 3000 times/s. Is reliable transmission possible?</span><span class="pill">M3 Capacity</span></summary>
+<div class="sol">\[C=1-H_b(0.1)=1-0.469=0.531\ \text{bits/use}\]
+\[R_sH=1000(2.122)=2122\ \text{bps},\qquad R_cC=3000(0.531)=1593\ \text{bps}\]
+<p class="ans">No: 2122 &gt; 1593, so Shannon's second theorem is violated.</p></div></details>
+
+<details data-m="m3"><summary><span class="s">M3-3. A (7,4) code has P rows 110, 011, 111, 101. Encode m = 1011, then decode r = 1001100.</span><span class="pill">M3 Block code</span></summary>
+<div class="sol"><p>Parity = rows 1 ⊕ 3 ⊕ 4 of P = 110 ⊕ 111 ⊕ 101 = 100, so c = 1011 100.</p>
+\[\mathbf H=[\mathbf P^T\,|\,\mathbf I_3]=\begin{bmatrix}1&0&1&1&1&0&0\\1&1&1&0&0&1&0\\0&1&1&1&0&0&1\end{bmatrix}\]
+<p>s = rHᵀ: each bit is the XOR of the r bits where that row has a 1. That gives s = 1, 1, 1.</p>
+<p>s = 111 matches column 3 of H, so bit 3 is wrong. Flip it: 1011100.</p>
+<p class="ans">c = 1011100; decoded m = 1011</p></div></details>
+
+<details data-m="m3"><summary><span class="s">M3-4. A (7,4) cyclic code has G(x) = x³ + x + 1. Find the systematic codeword for m = 1001.</span><span class="pill">M3 Cyclic code</span></summary>
+<div class="sol">\[x^3m(x)=x^3(x^3+1)=x^6+x^3\]
+<p>Divide by x³ + x + 1 using XOR:</p>
+\[x^6+x^3-x^3(x^3+x+1)=x^4,\qquad x^4-x(x^3+x+1)=x^2+x\]
+<p>The remainder is b(x) = x² + x, so b = 110.</p>
+<p class="ans">c = 1001 110. Check: c(x) mod G(x) = 0.</p></div></details>
+
+<details data-m="m3"><summary><span class="s">M3-5. A rate-1/2 convolutional encoder has M = 2, g⁽¹⁾ = 111 and g⁽²⁾ = 101. Encode 101.</span><span class="pill">M3 Convolutional</span></summary>
+<div class="sol"><p>Append M = 2 zeros, so the input is 1 0 1 0 0. Then c₁ = b ⊕ b₋₁ ⊕ b₋₂ and c₂ = b ⊕ b₋₂.</p>
+<table class="num"><tr><th>l</th><th>b</th><th>b₋₁</th><th>b₋₂</th><th>c₁</th><th>c₂</th></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>5</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p class="ans">11 10 00 10 11 (length N(bits + M) = 2 × 5 = 10)</p></div></details>
+
+<!-- M4 -->
+<details data-m="m4"><summary><span class="s">M4-1. 802.11a: 20 MHz, 64-point FFT, 48 data subcarriers and a 0.8 µs CP. Find Δf, T and the bit rate with 64-QAM at code rate 3/4.</span><span class="pill">M4 OFDM</span></summary>
+<div class="sol">\[\Delta f=\tfrac{20\ \text{MHz}}{64}=312.5\ \text{kHz},\quad T=\tfrac1{\Delta f}=3.2\ \mu s,\quad T_{sym}=3.2+0.8=4\ \mu s\]
+\[R_b=\frac{48\times6\times\tfrac34}{4\ \mu s}=\frac{216}{4\ \mu s}=54\ \text{Mbps}\]
+<p class="ans">312.5 kHz, 3.2 µs, 54 Mbps</p></div></details>
+
+<details data-m="m4"><summary><span class="s">M4-2. Three subbands have inverse channel SNR 1, 2 and 4, and the total power is 4. Apply water-filling.</span><span class="pill">M4 Water-filling</span></summary>
+<div class="sol"><p>Try all three: 3K − 7 = 4 gives K = 3.67, which is below 4, so drop subband 3.</p>
+<p>Try two: 2K − 3 = 4 gives K = 3.5, so P = 2.5, 1.5 and 0.</p>
+\[C=\log_2(1+2.5)+\log_2(1+\tfrac{1.5}{2})=1.807+0.807=2.615\]
+<p class="ans">K = 3.5; C ≈ 2.62 bits/s per Δf, versus 2.37 with equal power</p></div></details>
+
+<details data-m="m4"><summary><span class="s">M4-3. A 2×2 BPSK system has H = [1 0.5; 0.2 1] and y = [0.6, −0.9]ᵀ. Detect s with the ICD, then check with the MLD.</span><span class="pill">M4 MIMO detection</span></summary>
+<div class="sol">\[\mathbf H^{-1}=\frac1{0.9}\begin{bmatrix}1&-0.5\\-0.2&1\end{bmatrix},\qquad \hat{\mathbf s}=\mathbf H^{-1}\mathbf y=\begin{bmatrix}1.167\\-1.133\end{bmatrix}\rightarrow\begin{bmatrix}+1\\-1\end{bmatrix}\]
+<p>MLD: μ(s) = ‖y − Hs‖² is 5.22, 0.02, 4.10 and 4.50 for [++], [+−], [−+] and [−−].</p>
+<p class="ans">Both give s = [+1, −1]</p></div></details>
+
+<details data-m="m4"><summary><span class="s">M4-4. E<sub>s</sub>/N₀ = 10 and the gains are |h|² = 0.5 and 1.5. Find C for SISO (0.5 only), SIMO and MISO. Then find C<sub>MIMO</sub> for λ = 3 and 0.5 with N<sub>T</sub> = 2.</span><span class="pill">M4 Capacity</span></summary>
+<div class="sol">\[C_{SISO}=\log_2 6=2.585,\quad C_{SIMO}=\log_2(1+10\cdot2)=4.392,\quad C_{MISO}=\log_2\!\big(1+\tfrac{10}{2}\cdot2\big)=3.459\]
+\[C_{MIMO}=\log_2(1+5\cdot3)+\log_2(1+5\cdot0.5)=4+1.807=5.807\ \text{bps/Hz}\]
+<p class="ans">2.585, 4.392 and 3.459 bps/Hz; MIMO 5.81 bps/Hz</p></div></details>
+</section>
+
+<!-- ===================== ESSAYS ===================== -->
+<section id="essays">
+<h2>Essay questions to memorize</h2>
+<p class="lead">Each answer is short enough to memorize: a first sentence that answers the question, then two or three supporting points.</p>
+
+<details data-m="m1"><summary><span class="s">Why does BPSK outperform BASK and BFSK at the same E<sub>b</sub>/N₀?</span><span class="pill">M1</span></summary>
+<div class="sol"><p>BPSK uses antipodal signals (s and −s), which are as far apart as possible for a given energy: the distance is 2√E<sub>b</sub>.</p>
+<p>BASK (on-off) and BFSK (orthogonal) signals are only √(2E<sub>b</sub>) apart. That is why their P<sub>e</sub> is Q(√(E<sub>b</sub>/N₀)) and BPSK's is Q(√(2E<sub>b</sub>/N₀)).</p>
+<p>In other words, BPSK needs 3 dB less E<sub>b</sub>/N₀ for the same error rate.</p></div></details>
+
+<details data-m="m1"><summary><span class="s">Explain slope overload and granular noise in delta modulation, and how adaptive DM fixes them.</span><span class="pill">M1</span></summary>
+<div class="sol"><p><b>Slope overload</b> happens when Δ is too small for a fast-changing signal: m<sub>q</sub> cannot keep up, giving a long run of the same bit.</p>
+<p><b>Granular noise</b> happens when Δ is too large for a slowly changing signal: m<sub>q</sub> hunts up and down, giving alternating bits.</p>
+<p><b>Adaptive DM</b> watches the bits. A run of the same sign increases Δ; alternating signs decrease it.</p></div></details>
+
+<details data-m="m1"><summary><span class="s">Why is companding used, and how does it work?</span><span class="pill">M1</span></summary>
+<div class="sol"><p>Speech has many small amplitudes. A uniform quantizer gives them poor SQNR, while loud parts get more resolution than they need.</p>
+<p>A <b>compressor</b> (such as μ-law) at the TX boosts small amplitudes before uniform quantization. The <b>expander</b> at the RX undoes it. Together they form a <b>compander</b>.</p>
+<p>The result is a roughly constant SQNR over a wide input range, without adding bits.</p></div></details>
+
+<details data-m="m1"><summary><span class="s">Compare the common line codes.</span><span class="pill">M1</span></summary>
+<div class="sol"><p><b>NRZ</b> uses the least bandwidth but is hard to clock on long runs. <b>RZ</b> and <b>Manchester</b> are self-clocking; Manchester has a transition in every bit, and its direction carries the data.</p>
+<p><b>Bipolar (AMI)</b> has 3 levels, with alternate 1s inverted, so it has no DC and can detect single errors. <b>Polar</b> codes are DC-balanced, so there is no baseline wander.</p></div></details>
+
+<details data-m="m2"><summary><span class="s">What is ISI, and what is the Nyquist criterion for zero ISI?</span><span class="pill">M2</span></summary>
+<div class="sol"><p>ISI is the leftover tails of other symbols' pulses at the current sampling instant. It comes from band-limited filters and the channel spreading each pulse.</p>
+<p>Zero ISI needs p(nT<sub>b</sub>) = 0 for every n ≠ 0. In frequency, the copies of P(f) shifted by multiples of R<sub>b</sub> must add up to a constant.</p>
+<p>The ideal sinc (brick wall) meets this with the minimum bandwidth W = R<sub>b</sub>/2. The raised cosine meets it with B<sub>T</sub> = W(1 + α).</p></div></details>
+
+<details data-m="m2"><summary><span class="s">Compare the brick-wall (ideal Nyquist) pulse and the raised-cosine pulse.</span><span class="pill">M2</span></summary>
+<div class="sol"><p>The brick wall uses the minimum bandwidth, R<sub>b</sub>/2. But it cannot be built (it needs an infinitely sharp filter), and its sinc tails decay slowly, so a small timing error causes large ISI.</p>
+<p>The raised cosine adds excess bandwidth αW. In exchange it can be built, and its tails decay faster, so it tolerates timing errors better. α = 0 is the brick wall and α = 1 doubles the bandwidth.</p></div></details>
+
+<details data-m="m2"><summary><span class="s">What does a matched filter do, and why does it matter?</span><span class="pill">M2</span></summary>
+<div class="sol"><p>It maximizes the output SNR at the sampling instant t = T, using h(t) = g(T − t): the pulse flipped and delayed.</p>
+<p>The maximum SNR is 2E/N₀. It depends only on the pulse energy, not its shape, so P<sub>e</sub> = Q(√(2E/N₀)) for polar signalling. That is why even a very noisy received signal can still be detected.</p></div></details>
+
+<details data-m="m2"><summary><span class="s">Compare the zero-forcing, MMSE and decision-feedback equalizers.</span><span class="pill">M2</span></summary>
+<div class="sol"><p><b>ZF:</b> C(z) = 1/F(z) forces the ISI to zero, but it amplifies noise where F is small.</p>
+<p><b>MMSE:</b> minimizes E|I − Î|². It adds N₀ to the denominator, balancing ISI against noise, and becomes ZF when the noise is small.</p>
+<p><b>DFE:</b> a feedforward part handles the precursor ISI, and a feedback part subtracts the postcursor ISI using past decisions. That feedback makes it nonlinear. It works well if the past decisions are correct.</p></div></details>
+
+<details data-m="m3"><summary><span class="s">Distinguish source coding from channel coding.</span><span class="pill">M3</span></summary>
+<div class="sol"><p><b>Source coding</b> removes redundancy to compress data, for example with Huffman or Shannon-Fano codes. The limit is the entropy H (Shannon's first theorem: L̄ ≥ H).</p>
+<p><b>Channel coding</b> adds controlled redundancy (parity bits) so the receiver can detect and correct errors, for example with block, cyclic or convolutional codes. The limit is the capacity C (Shannon's second theorem: R<sub>s</sub>H ≤ R<sub>c</sub>C).</p></div></details>
+
+<details data-m="m3"><summary><span class="s">Explain the Huffman procedure and why its code can be decoded without ambiguity.</span><span class="pill">M3</span></summary>
+<div class="sol"><p>Sort the probabilities, merge the two smallest, re-sort, and repeat until the total is 1. Label each branch 0 or 1 and read each codeword from the root.</p>
+<p>Likely symbols get short codewords and rare ones get long codewords, which gives the minimum L̄ for symbol-by-symbol coding.</p>
+<p>It is a prefix code: no codeword starts another. So it is uniquely and instantly decodable, and it satisfies Kraft (Σ2<sup>−l</sup> ≤ 1).</p></div></details>
+
+<details data-m="m3"><summary><span class="s">How does syndrome decoding work for a linear block code?</span><span class="pill">M3</span></summary>
+<div class="sol"><p>Compute s = rHᵀ. Because cHᵀ = 0 for every codeword, s = eHᵀ depends only on the error pattern.</p>
+<p>If s = 0, either there is no error or the error is undetectable. If s ≠ 0, a single error is in the bit whose column of H equals s; flip it.</p>
+<p>The code corrects up to ⌊(d<sub>min</sub> − 1)/2⌋ errors and detects up to d<sub>min</sub> − 1.</p></div></details>
+
+<details data-m="m3"><summary><span class="s">Compare hard-decision and soft-decision decoding, and describe the Viterbi algorithm.</span><span class="pill">M3</span></summary>
+<div class="sol"><p><b>Hard decision</b> slices each sample to 0 or 1 first and uses Hamming distance. <b>Soft decision</b> keeps the voltages and uses Euclidean distance, which performs better because it keeps more information.</p>
+<p><b>Viterbi</b> is maximum-likelihood sequence decoding on the trellis. At each step, compute each branch metric, add it to the path cost, and keep only the cheapest path into each state. After the flush, trace back from state 00.</p></div></details>
+
+<details data-m="m4"><summary><span class="s">Why does OFDM reduce ISI, and how are its subcarriers made orthogonal?</span><span class="pill">M4</span></summary>
+<div class="sol"><p>OFDM splits W into N narrow subbands. Each subband sees a nearly flat channel, and each symbol lasts T = NT<sub>s</sub>, so ISI is negligible.</p>
+<p>Each symbol is a rectangular pulse, so its spectrum is a sinc. Spacing the subcarriers at Δf = 1/T puts each peak on the others' zeros, so there is zero ICI even though the spectra overlap.</p></div></details>
+
+<details data-m="m4"><summary><span class="s">What is the cyclic prefix, and what are the main OFDM impairments?</span><span class="pill">M4</span></summary>
+<div class="sol"><p>The <b>cyclic prefix</b> copies the last v samples of each block to its front after the IFFT, so N samples become N + v. It prevents ISI between blocks and keeps reception ICI-free. It is not a cyclic code.</p>
+<p><b>PAPR:</b> summing N subcarriers creates peaks that drive amplifiers into nonlinear distortion. <b>CFO:</b> oscillator mismatch or Doppler shift breaks orthogonality and causes ICI.</p></div></details>
+
+<details data-m="m4"><summary><span class="s">Interpret water-filling.</span><span class="pill">M4</span></summary>
+<div class="sol"><p>P(f) = K − S<sub>nn</sub>/|C|². The inverse channel SNR is the floor, and power is poured like water up to the level K set by P<sub>ave</sub>.</p>
+<p>Good subbands (low floor) get more power, and bad ones get little or none. In OFDM this becomes adaptive modulation: 64-QAM on strong subcarriers and BPSK on weak ones.</p></div></details>
+
+<details data-m="m4"><summary><span class="s">Compare spatial diversity and multiplexing, and the MLD, ICD and MMSE detectors.</span><span class="pill">M4</span></summary>
+<div class="sol"><p><b>Diversity</b> sends the same data over several antenna paths for reliability against fading. <b>Multiplexing</b> sends independent streams for a higher data rate, with up to min(N<sub>T</sub>, N<sub>R</sub>) pipes.</p>
+<p><b>MLD</b> is optimal but searches all M<sup>N<sub>T</sub></sup> candidates. <b>ICD</b> (ŝ = H⁻¹y) is simple but needs N<sub>T</sub> = N<sub>R</sub> and amplifies noise. <b>MMSE</b> balances ICI against noise.</p></div></details>
+</section>
+
+<footer>Condensed from the M1 to M4 reviewers and slides. Practice numbers are made up for drilling; the 0.8 µs guard interval in M4-1 comes from the 802.11a standard. Good luck on the final.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const frac=(n,d)=>`<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const rt=x=>`√<span class="rt">${x}</span>`;
+const W='<span class="watch">⚠ watch</span>';
+const N0='N<sub>0</sub>';
+const formulaGroups=[
+{m:'m1',topic:'M1 · Sampling and quantization',items:[
+ {name:'Nyquist sampling',eq:`f<sub>s</sub> ≥ 2B &nbsp;&nbsp;&nbsp; T<sub>s</sub> ≤ ${frac('1','2B')}`,note:'Sampling below 2B causes aliasing.'},
+ {name:'Quantizer levels and step size',eq:`L = ${frac('2m<sub>max</sub>','Δ')} = 2<sup>R</sup>`,note:'R = bits per sample.'},
+ {name:'Quantization noise power',eq:`σ<sub>q</sub><sup>2</sup> = ${frac('Δ<sup>2</sup>','12')} = ${frac('m<sub>max</sub><sup>2</sup>','3·2<sup>2R</sup>')}`,note:''},
+ {name:'SQNR for a full-scale sine',eq:`SQNR = 1.76 + 6.02R &nbsp;<span class="fn">dB</span>`,note:'Each extra bit adds about 6 dB.'},
+ {name:'μ-law compressor',eq:`φ(m) = ${frac('ln(1 + μ|m|)','ln(1 + μ)')}`,note:'Normalize first: m = V/V<sub>max</sub>. Compressor at the TX, expander at the RX.'}]},
+{m:'m1',topic:'M1 · Digital modulation',items:[
+ {name:'Symbol rate, bandwidth and spectral efficiency',eq:`R<sub>s</sub> = ${frac('R<sub>b</sub>','log<sub>2</sub>M')} &nbsp;&nbsp; B = ${frac('2R<sub>b</sub>','log<sub>2</sub>M')} &nbsp;&nbsp; η = ${frac('log<sub>2</sub>M','2')}`,note:`${W} One slide also uses B = 1/T, so state your convention.`},
+ {name:'Binary error probability',eq:`P<sub>e,BPSK</sub> = Q(${rt(frac('2E<sub>b</sub>',N0))}) &nbsp;&nbsp; P<sub>e,BASK</sub> = P<sub>e,BFSK</sub> = Q(${rt(frac('E<sub>b</sub>',N0))})`,note:'BPSK needs 3 dB less E<sub>b</sub>/N<sub>0</sub> for the same error rate.'},
+ {name:'QPSK and M-PSK error probability',eq:`P<sub>QPSK</sub> ≈ 2Q(${rt(frac('2E<sub>b</sub>',N0))}) &nbsp;&nbsp; P<sub>M-PSK</sub> ≈ 2Q(${rt(frac('2E<sub>s</sub>',N0))} sin${frac('π','M')})`,note:'d<sub>min</sub> = 2√E sin(π/M).'},
+ {name:'Signal amplitudes from energy',eq:`A<sub>BASK</sub> = ${rt('2E<sub>b</sub>')} &nbsp;&nbsp; A<sub>BPSK</sub> = ${rt('E<sub>b</sub>')} &nbsp;&nbsp; A<sub>M-QAM</sub> = ${rt(frac('3E<sub>s</sub>','2(M − 1)'))}`,note:'M-PAM: A = √(3E<sub>s</sub>/(M<sup>2</sup> − 1)). 16-QAM: A = √(E<sub>s</sub>/10).'}]},
+{m:'m1',topic:'M1 · Signal space and prediction',items:[
+ {name:'Inner product and energy',eq:`⟨s<sub>1</sub>,s<sub>2</sub>⟩ = ∫<sub>0</sub><sup>T</sup> s<sub>1</sub>(t)s<sub>2</sub>(t)dt &nbsp;&nbsp; E = ⟨s,s⟩`,note:'Orthogonal when the inner product is 0.'},
+ {name:'Gram-Schmidt',eq:`φ<sub>1</sub> = ${frac('s<sub>1</sub>','‖s<sub>1</sub>‖')} &nbsp;&nbsp; s̃<sub>n</sub> = s<sub>n</sub> − Σ⟨s<sub>n</sub>,φ<sub>i</sub>⟩φ<sub>i</sub> &nbsp;&nbsp; φ<sub>n</sub> = ${frac('s̃<sub>n</sub>','‖s̃<sub>n</sub>‖')}`,note:'A zero remainder means no new basis function, so N ≤ M.'},
+ {name:'Wiener-Hopf and LMS',eq:`w = R<sup>−1</sup>r &nbsp;&nbsp; ŵ<sub>k</sub>(n+1) = ŵ<sub>k</sub>(n) + μ x(n−k) e(n)`,note:'Wiener-Hopf when the autocorrelation is known; LMS adapts when it is not.'}]},
+{m:'m2',topic:'M2 · ISI and Nyquist',items:[
+ {name:'Sampled receiver output',eq:`y(iT<sub>b</sub>) = a<sub>i</sub>p(0) + Σ<sub>k≠i</sub> a<sub>k</sub>p((i − k)T<sub>b</sub>)`,note:'The sum is ISI. p(T<sub>b</sub>) multiplies the previous symbol, p(−T<sub>b</sub>) the next.'},
+ {name:'Nyquist criterion for zero ISI',eq:`${frac('1','T<sub>b</sub>')} Σ<sub>n</sub> P(f − ${frac('n','T<sub>b</sub>')}) = ${rt('E')}`,note:'Equivalent to p(nT<sub>b</sub>) = 0 for n ≠ 0.'},
+ {name:'Raised-cosine bandwidth',eq:`W = ${frac('R<sub>b</sub>','2')} &nbsp;&nbsp; B<sub>T</sub> = W(1 + α) &nbsp;&nbsp; f<sub>1</sub> = W(1 − α)`,note:`R<sub>b</sub> = 2B<sub>T</sub>/(1 + α). ${W} αW is the excess bandwidth, not B<sub>T</sub>.`},
+ {name:'Raised-cosine pulse',eq:`p(t) = ${rt('E')} sinc(2Wt) · ${frac('cos(2παWt)','1 − 16α<sup>2</sup>W<sup>2</sup>t<sup>2</sup>')}`,note:'sinc(x) = sin(πx)/(πx).'}]},
+{m:'m2',topic:'M2 · Noise and matched filter',items:[
+ {name:'Gaussian probability',eq:`Pr{X > a} = Q(${frac('a − μ','σ')})`,note:`${W} Use σ, not σ<sup>2</sup>.`},
+ {name:'Noise power',eq:`N<sub>0</sub> = kT &nbsp;&nbsp; P<sub>N</sub> = ${frac(N0,'2')} ∫|H(f)|<sup>2</sup>df`,note:`An ideal band B gives P = N<sub>0</sub>B. ${W} Convert °C to kelvin.`},
+ {name:'Matched filter',eq:`h(t) = g(T − t) &nbsp;&nbsp; SNR<sub>max</sub> = ${frac('2E',N0)} &nbsp;&nbsp; P<sub>e</sub> = Q(${rt(frac('2E',N0))})`,note:'Sample at t = T. The result depends only on the energy, not the pulse shape.'}]},
+{m:'m2',topic:'M2 · Equalization and synchronization',items:[
+ {name:'Transversal equalizer',eq:`Î<sub>k</sub> = Σ<sub>j=−K</sub><sup>K</sup> c<sub>j</sub>v<sub>k−j</sub> &nbsp;&nbsp; q<sub>n</sub> = Σ<sub>j</sub> c<sub>j</sub>f<sub>n−j</sub>`,note:'j &lt; 0 = precursor (future symbols), j &gt; 0 = postcursor (past symbols).'},
+ {name:'Zero-forcing and peak distortion',eq:`C(z) = ${frac('1','F(z)')} &nbsp;&nbsp; D = Σ<sub>n≠0</sub>|q<sub>n</sub>|`,note:'Needs D<sub>0</sub> &lt; 1 (eye already open). Amplifies noise where F is small.'},
+ {name:'MSE equalizer',eq:`C(z) = ${frac('F*(1/z*)','F(z)F*(1/z*) + N<sub>0</sub>')}`,note:'Becomes ZF when the noise is small.'},
+ {name:'Carrier phase error',eq:`y = ½A cos(φ − φ̂) &nbsp;&nbsp; φ̂<sub>ML</sub> = tan<sup>−1</sup>${frac('Y','X')}`,note:'30° costs −1.25 dB, 60° costs −6 dB, 90° loses the signal.'}]},
+{m:'m3',topic:'M3 · Information and source coding',items:[
+ {name:'Self-information and entropy',eq:`I = log<sub>2</sub>${frac('1','p<sub>i</sub>')} &nbsp;&nbsp; H(S) = Σ p<sub>i</sub> log<sub>2</sub>${frac('1','p<sub>i</sub>')} ≤ log<sub>2</sub>K`,note:'Maximum when the symbols are equiprobable.'},
+ {name:'Average length and efficiency',eq:`L̄ = Σ p<sub>i</sub>l<sub>i</sub> &nbsp;&nbsp; η = ${frac('H(S)','L̄')}`,note:''},
+ {name:'Kraft inequality',eq:`Σ 2<sup>−l<sub>i</sub></sup> ≤ 1`,note:`${W} Passing Kraft does not prove that a given code is prefix-free.`},
+ {name:"Shannon's first theorem (n-th extension)",eq:`H(S) ≤ ${frac('L̄<sub>n</sub>','n')} &lt; H(S) + ${frac('1','n')}`,note:'H(S<sup>n</sup>) = nH(S).'}]},
+{m:'m3',topic:'M3 · Channel and capacity',items:[
+ {name:'Mutual information',eq:`I(X;Y) = H(X) − H(X|Y) = H(X) + H(Y) − H(X,Y)`,note:'Symmetric, never negative, and 0 when X and Y are independent.'},
+ {name:'BSC capacity',eq:`C<sub>BSC</sub> = 1 − H<sub>b</sub>(p)`,note:'p = 0.5 gives C = 0; p → 0 or 1 gives C → 1.'},
+ {name:"Shannon's second theorem",eq:`R<sub>s</sub>H(S) ≤ R<sub>c</sub>C`,note:'If this holds, a code exists for arbitrarily reliable transmission.'}]},
+{m:'m3',topic:'M3 · Channel coding',items:[
+ {name:'Code rate',eq:`R = ${frac('k','n')} &nbsp;&nbsp; redundancy = ${frac('n','k')}`,note:''},
+ {name:'Generator and parity-check matrices',eq:`c = mG &nbsp;&nbsp; G = [I<sub>k</sub> | P] &nbsp;&nbsp; H = [P<sup>T</sup> | I<sub>n−k</sub>]`,note:'For c = [m | b]. If the parity comes first, swap the blocks.'},
+ {name:'Syndrome',eq:`s = rH<sup>T</sup> = eH<sup>T</sup>`,note:'s = 0 means no error or an undetectable one. Otherwise find the column of H equal to s.'},
+ {name:'Hamming distance',eq:`d<sub>H</sub>(a,b) = w<sub>H</sub>(a ⊕ b) &nbsp;&nbsp; d<sub>min</sub> = w<sub>min</sub>`,note:'d<sub>min</sub> = w<sub>min</sub> for linear codes only. Corrects ⌊(d<sub>min</sub> − 1)/2⌋ errors.'},
+ {name:'Systematic cyclic code',eq:`b(x) = x<sup>n−k</sup>m(x) mod G(x) &nbsp;&nbsp; c = [m | b]`,note:'The parity is the remainder, not the quotient.'},
+ {name:'Convolutional encoder',eq:`c<sub>j</sub>(l) = Σ<sub>i=0</sub><sup>M</sup> g<sub>i</sub><sup>(j)</sup>b(l − i) &nbsp;&nbsp; R = ${frac('K','N')} &nbsp;&nbsp; states = 2<sup>M</sup>`,note:'Output length = N(bits + M). Append M zeros to flush.'},
+ {name:'Coding gain',eq:`G = (E<sub>b</sub>/N<sub>0</sub>)<sub>uncoded</sub> − (E<sub>b</sub>/N<sub>0</sub>)<sub>coded</sub> &nbsp;<span class="fn">dB</span>`,note:'Measured at the same BER.'}]},
+{m:'m4',topic:'M4 · Multi-carrier capacity',items:[
+ {name:'Shannon capacity',eq:`C = W log<sub>2</sub>(1 + SNR) &nbsp;&nbsp; SNR = ${frac('P<sub>ave</sub>','WN<sub>0</sub>')}`,note:'C in bps.'},
+ {name:'Multi-carrier capacity',eq:`C = Σ<sub>i=1</sub><sup>N</sup> Δf log<sub>2</sub>(1 + ${frac('P(f<sub>i</sub>)|C(f<sub>i</sub>)|<sup>2</sup>','S<sub>nn</sub>(f<sub>i</sub>)')})`,note:'Δf = W/N.'},
+ {name:'Water-filling',eq:`P(f) = K − ${frac('S<sub>nn</sub>(f)','|C(f)|<sup>2</sup>')}`,note:'Use 0 where this is negative; choose K so that ∫P(f)df = P<sub>ave</sub>.'}]},
+{m:'m4',topic:'M4 · OFDM',items:[
+ {name:'OFDM timing',eq:`T<sub>s</sub> = ${frac('1','R')} &nbsp;&nbsp; T = NT<sub>s</sub> &nbsp;&nbsp; Δf = ${frac('1','T')}`,note:'Each subchannel carries R/N symbols/s.'},
+ {name:'Orthogonality condition',eq:`∫<sub>0</sub><sup>T</sup> cos(2πf<sub>k</sub>t + φ<sub>k</sub>) cos(2πf<sub>j</sub>t + φ<sub>j</sub>) dt = 0, &nbsp; f<sub>k</sub> − f<sub>j</sub> = ${frac('n','T')}`,note:'n is a non-zero integer; holds for any phases.'},
+ {name:'Cyclic prefix',eq:`N → N + v &nbsp;&nbsp; efficiency = ${frac('N','N + v')}`,note:`${W} A cyclic prefix is not a cyclic code.`}]},
+{m:'m4',topic:'M4 · MIMO',items:[
+ {name:'Received signal',eq:`y = ${rt(frac('E<sub>s</sub>','N<sub>T</sub>'))} Hs + n`,note:'y and n are N<sub>R</sub>×1, H is N<sub>R</sub>×N<sub>T</sub>, s is N<sub>T</sub>×1.'},
+ {name:'Detectors',eq:`ŝ<sub>ICD</sub> = H<sup>−1</sup>y &nbsp;&nbsp; ŝ<sub>MMSE</sub> = W<sup>H</sup>y &nbsp;&nbsp; μ(s) = Σ<sub>m</sub>|y<sub>m</sub> − Σ<sub>n</sub>h<sub>mn</sub>s<sub>n</sub>|<sup>2</sup>`,note:'ICD needs N<sub>T</sub> = N<sub>R</sub>. The MLD picks the s with the smallest μ(s).'},
+ {name:'SIMO and MISO capacity',eq:`C<sub>SIMO</sub> = log<sub>2</sub>(1 + ${frac('E<sub>s</sub>',N0)}Σ|h<sub>i1</sub>|<sup>2</sup>) &nbsp;&nbsp; C<sub>MISO</sub> = log<sub>2</sub>(1 + ${frac('E<sub>s</sub>','N<sub>T</sub>N<sub>0</sub>')}Σ|h<sub>1j</sub>|<sup>2</sup>)`,note:'SISO: log<sub>2</sub>(1 + (E<sub>s</sub>/N<sub>0</sub>)|h<sub>11</sub>|<sup>2</sup>). For fixed E<sub>s</sub>, SIMO ≥ MISO.'},
+ {name:'MIMO capacity',eq:`C<sub>MIMO</sub> = Σ<sub>i=1</sub><sup>r</sup> log<sub>2</sub>(1 + ${frac('E<sub>s</sub>','N<sub>T</sub>N<sub>0</sub>')}λ<sub>i</sub>)`,note:'λ<sub>i</sub> = non-zero eigenvalues of HH<sup>H</sup>; r ≤ min(N<sub>T</sub>, N<sub>R</sub>).'}]}];
+$('formulaList').innerHTML=formulaGroups.map(g=>`<div class="topic-h" data-m="${g.m}">${g.topic}</div><div class="fcard" data-m="${g.m}">${g.items.map(it=>`<div class="formula-item"><div class="formula-name">${it.name}</div><div class="math-block">${it.eq}</div>${it.note?`<div class="formula-note">${it.note}</div>`:''}</div>`).join('')}</div>`).join('');
+const C=[
+['m1','Antipodal signals','A signal pair s and −s, as used in BPSK.'],
+['m1','Dibit','The pair of bits carried by one QPSK symbol.'],
+['m1','Bipolar (AMI)','A 3-level line code where alternate 1s are inverted; it allows error detection.'],
+['m1','Manchester code','A self-clocking line code with a transition in the middle of every bit.'],
+['m1','Slope overload','DM distortion when Δ is too small: a long run of the same bit.'],
+['m1','Granular noise','DM distortion when Δ is too large: alternating bits on a flat input.'],
+['m1','Compander','A compressor at the TX plus an expander at the RX, keeping SQNR roughly constant.'],
+['m1','Nyquist rate','The minimum sampling rate, 2B.'],
+['m1','Aliasing','Overlap of spectral copies when sampling below 2B.'],
+['m1','Gram-Schmidt procedure','The method that builds an orthonormal basis from a set of signals.'],
+['m1','Coherent detection','Detection with a local carrier synced in both frequency and phase.'],
+['m1','DPCM','Encodes the quantized prediction error, predicted from past quantized samples.'],
+['m1','Wiener-Hopf equation','The closed-form optimum predictor, w = R⁻¹r, when the autocorrelation is known.'],
+['m1','Regenerative repeater','An equalizer, a timing circuit and a decision device that rebuild the pulses.'],
+['m1','Maximum-likelihood detector','In AWGN with equal priors, it picks the constellation point nearest the received point.'],
+['m2','Intersymbol interference (ISI)','Tails of other symbols\' pulses at the current sampling instant.'],
+['m2','Nyquist criterion','Shifted copies of P(f) by multiples of R<sub>b</sub> must add up to a constant.'],
+['m2','Nyquist bandwidth','W = R<sub>b</sub>/2, the minimum bandwidth for zero ISI.'],
+['m2','Roll-off factor α','Sets the raised cosine\'s excess bandwidth: B<sub>T</sub> = W(1 + α).'],
+['m2','Eye diagram','Overlaid received traces; its height is the noise margin and its width the timing margin.'],
+['m2','Matched filter','h(t) = g(T − t), which maximizes SNR at t = T.'],
+['m2','White noise','Noise with a flat PSD N₀/2 and an impulse autocorrelation.'],
+['m2','Wiener-Khintchine theorem','The PSD is the Fourier transform of the autocorrelation.'],
+['m2','Central limit theorem','The reason noise is Gaussian: it is a sum of many independent effects.'],
+['m2','Wide-sense stationary (WSS)','A process whose mean and autocorrelation do not depend on absolute time.'],
+['m2','Zero-forcing equalizer','C(z) = 1/F(z). It removes ISI but amplifies noise.'],
+['m2','MMSE equalizer','Minimizes E|I − Î|², balancing ISI against noise.'],
+['m2','Decision-feedback equalizer','Uses past decisions to cancel postcursor ISI; it is nonlinear.'],
+['m2','Precursor / postcursor','Taps with j &lt; 0 (future symbols) / j &gt; 0 (past symbols).'],
+['m2','Phase-locked loop (PLL)','A feedback loop that continuously tracks the carrier phase.'],
+['m3','Self-information','I = log₂(1/p); rarer events carry more information.'],
+['m3','Entropy','The average information per symbol, maximal when symbols are equiprobable.'],
+['m3','Prefix code','No codeword is the start of another, so it decodes instantly.'],
+['m3','Kraft inequality','Σ2<sup>−l<sub>i</sub></sup> ≤ 1, needed for a prefix code to exist.'],
+['m3','Huffman code','Built by repeatedly merging the two least likely symbols; it has the minimum L̄.'],
+['m3','Shannon\'s first theorem','Source coding: the average length cannot go below the entropy.'],
+['m3','Shannon\'s second theorem','Channel coding: reliable if R<sub>s</sub>H ≤ R<sub>c</sub>C.'],
+['m3','Mutual information','I(X;Y) = H(X) − H(X|Y), the information the output gives about the input.'],
+['m3','Binary symmetric channel (BSC)','Flips each bit with probability p; C = 1 − H<sub>b</sub>(p).'],
+['m3','Likelihood','P(y|x), the transition probability. (The posterior is P(x|y).)'],
+['m3','Code rate','R = k/n, the fraction of message bits in a codeword.'],
+['m3','Hamming distance','The number of positions where two codewords differ.'],
+['m3','Syndrome','s = rHᵀ, which depends only on the error pattern.'],
+['m3','Linear code','Contains all-zeros, and the XOR of any two codewords is a codeword.'],
+['m3','Generator polynomial','G(x), whose multiples are the codewords of a cyclic code.'],
+['m3','Viterbi algorithm','ML sequence decoding on a trellis, keeping the cheapest path per state.'],
+['m3','Coding gain','The E<sub>b</sub>/N₀ saved by coding at the same BER, in dB.'],
+['m4','Multi-carrier system','The band is split into subchannels, with data sent on each.'],
+['m4','OFDM','Multi-carrier modulation with mutually orthogonal subcarriers (Δf = 1/T).'],
+['m4','Inter-carrier interference (ICI)','Leakage between subcarriers when orthogonality breaks.'],
+['m4','Water-filling','More power to good subchannels: P(f) = K − S<sub>nn</sub>/|C|².'],
+['m4','Cyclic prefix','The last v samples copied to the front of an OFDM block to prevent ISI.'],
+['m4','PAPR','Peaks from summing subcarriers that drive amplifiers into nonlinear distortion.'],
+['m4','Carrier frequency offset (CFO)','Oscillator mismatch or Doppler shift that breaks orthogonality.'],
+['m4','Pilot subcarrier','A BPSK reference subcarrier for synchronization and channel estimation.'],
+['m4','Channel state information (CSI)','|C<sub>k</sub>| and φ<sub>k</sub>, estimated at the receiver.'],
+['m4','Spatial diversity','Multiple antennas used against fading, without extra bandwidth.'],
+['m4','Spatial multiplexing','Independent streams on multiple TX antennas for a higher data rate.'],
+['m4','Inverse channel detector (ICD)','ŝ = H⁻¹y; it needs N<sub>T</sub> = N<sub>R</sub> and amplifies noise.'],
+['m4','Maximum-likelihood detector (MLD)','The optimal MIMO detector, searching every candidate vector.'],
+['m4','Flat fading','The channel response does not vary with delay τ.'],
+['m4','MIMO-OFDM','The 4G/5G air interface: an IFFT/CP chain per antenna on shared subcarriers.']];
+const KEY='final-ident-got';let got=new Set();try{got=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
+let order=C.map((c,i)=>i),showAll=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...got]));}catch(e){}};
+const count=()=>{$('cnt').textContent=`${got.size} of ${C.length} marked as known`;};
+function render(){
+  $('cards').innerHTML=order.map(i=>`<div class="card${showAll?' open':''}${got.has(i)?' got':''}" data-m="${C[i][0]}" data-i="${i}" tabindex="0" role="button"><span class="tg">${C[i][0].toUpperCase()}</span><div class="q">${C[i][2]}</div><div class="a">${C[i][1]}</div><div class="h">Tap to reveal</div></div>`).join('');
+  count();
+}
+const cards=$('cards');
+cards.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('open');});
+cards.addEventListener('dblclick',e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;got.has(i)?got.delete(i):got.add(i);save();c.classList.toggle('got');c.classList.add('open');count();});
+cards.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.classList.toggle('open');}});
+$('shuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}showAll=false;$('all').textContent='Show all answers';render();});
+$('all').addEventListener('click',()=>{showAll=!showAll;$('all').textContent=showAll?'Hide all answers':'Show all answers';render();});
+$('reset').addEventListener('click',()=>{got.clear();save();render();});
+render();
+
+const FK='final-filter';
+function setF(f){document.body.dataset.f=f;document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));try{localStorage.setItem(FK,f);}catch(e){}}
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)setF(b.dataset.f);});
+try{const f=localStorage.getItem(FK);if(f)setF(f);}catch(e){}
+
+if(window.renderMathInElement){try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});}catch(e){}}
+}
+</script>
+</body></html>
